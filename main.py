@@ -14,8 +14,9 @@ def entry_text():
 
 
 def main():
-    text = entry_text()
+    text = entry_text().strip()
     assert 1 <= len(text) <= 180, len(text)
+    assert "\n" not in text
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(text + "\n")
